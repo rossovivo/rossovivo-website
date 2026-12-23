@@ -668,7 +668,7 @@ const toInstagramPosts = (
 
     const params = new URLSearchParams({
       w: "800",
-      h: "600",
+      h: "1000",
       fit: "crop",
       crop: "focalpoint",
       "fp-x": String(post.focalX ?? 0.5),

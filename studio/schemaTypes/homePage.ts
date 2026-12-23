@@ -139,7 +139,7 @@ export const homePageType = defineType({
               name: "image",
               title: "Photo or video cover",
               description:
-                "Shown as a wide 4:3 tile. Use the crop tool to choose the part to keep in view.",
+                "Shown as a tall 4:5 tile, like an Instagram post. Use the crop tool to choose the part to keep in view.",
               type: "image",
               options: { hotspot: true },
               validation: (rule) => rule.required(),

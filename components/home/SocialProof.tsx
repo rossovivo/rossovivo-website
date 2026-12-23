@@ -27,7 +27,7 @@ function PostMedia({ post }: { post: InstagramPost }) {
   }, [isInView, reduceMotion]);
 
   return (
-    <div ref={containerRef} className="relative aspect-[4/3]">
+    <div ref={containerRef} className="relative aspect-[4/5]">
       <img
         src={post.imageUrl}
         alt={post.caption}
@@ -58,8 +58,8 @@ function PostMedia({ post }: { post: InstagramPost }) {
         </div>
       ) : null}
       <div className="absolute inset-0 bg-gradient-to-t from-charcoal/70 via-charcoal/30 to-transparent" />
-      <div className="absolute bottom-4 left-4 right-4 text-cream">
-        <p className="truncate font-display text-lg">{post.caption}</p>
+      <div className="absolute bottom-3 left-3 right-3 text-cream sm:bottom-4 sm:left-4 sm:right-4">
+        <p className="line-clamp-2 font-display text-sm sm:text-lg">{post.caption}</p>
       </div>
     </div>
   );
@@ -93,7 +93,7 @@ export function SocialProof({
         </motion.div>
 
         {posts.length > 0 ? (
-          <div className="mt-12 grid gap-6 sm:grid-cols-2 md:grid-cols-3">
+          <div className="mt-12 grid grid-cols-2 gap-3 sm:gap-6 md:grid-cols-3">
             {posts.map((post, index) => (
               <motion.a
                 key={post.id}
