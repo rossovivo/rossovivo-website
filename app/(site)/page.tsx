@@ -13,6 +13,8 @@ import {
   getSiteSettings,
 } from "@/lib/cms";
 
+export const revalidate = 300;
+
 const Index = async () => {
   const [homePage, locations, siteSettings, cateringPage] = await Promise.all([
     getHomePageContent(),
@@ -65,6 +67,7 @@ const Index = async () => {
       <SocialProof
         instagramUrl={siteSettings.instagramUrl}
         instagramHandle={homePage.socialSectionHandle}
+        posts={homePage.instagramPosts}
       />
       <FAQSection faqs={homeFaqs} />
       <FinalCTA

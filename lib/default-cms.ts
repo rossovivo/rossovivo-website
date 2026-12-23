@@ -112,6 +112,7 @@ const fallbackHomePage: HomePageContent = {
     "Share your event details and preferred setup. We'll tailor a proposal around your guest count, venue constraints, and service timing.",
   eventFormImageUrl: "",
   socialSectionHandle: "@rossovivo",
+  instagramPosts: [],
 };
 
 const fallbackAboutPage: AboutPageContent = {

@@ -14,6 +14,7 @@ import type {
   CmsLocation,
   ContactPageContent,
   HomePageContent,
+  InstagramPost,
   LegalPageContent,
   PortableText,
   SiteSettings,
@@ -86,6 +87,17 @@ type SanityLocation = {
   images?: string[] | null;
 };
 
+type SanityInstagramPost = {
+  id?: string | null;
+  mediaType?: string | null;
+  imageUrl?: string | null;
+  focalX?: number | null;
+  focalY?: number | null;
+  videoUrl?: string | null;
+  caption?: string | null;
+  link?: string | null;
+};
+
 type SanityHomePage = {
   internalName?: string | null;
   heroEyebrow?: string | null;
@@ -109,6 +121,7 @@ type SanityHomePage = {
   eventFormSubtitle?: string | null;
   eventFormImageUrl?: string | null;
   socialSectionHandle?: string | null;
+  instagramPosts?: SanityInstagramPost[] | null;
 };
 
 type SanityAboutPage = {
@@ -280,7 +293,17 @@ const HOME_PAGE_QUERY = `
     eventFormTitle,
     eventFormSubtitle,
     "eventFormImageUrl": eventFormImage.asset->url,
-    socialSectionHandle
+    socialSectionHandle,
+    "instagramPosts": instagramPosts[0...6]{
+      "id": _key,
+      mediaType,
+      "imageUrl": image.asset->url,
+      "focalX": image.hotspot.x,
+      "focalY": image.hotspot.y,
+      "videoUrl": video.asset->url,
+      caption,
+      link
+    }
   }
 `;
 
@@ -637,6 +660,35 @@ export async function getLocations(): Promise<CmsLocation[]> {
   return active.length > 0 ? active : mapped;
 }
 
+const toInstagramPosts = (
+  posts: SanityInstagramPost[] | null | undefined,
+): InstagramPost[] =>
+  (posts ?? []).flatMap((post) => {
+    if (!post.id || !post.imageUrl) return [];
+
+    const params = new URLSearchParams({
+      w: "800",
+      h: "600",
+      fit: "crop",
+      crop: "focalpoint",
+      "fp-x": String(post.focalX ?? 0.5),
+      "fp-y": String(post.focalY ?? 0.5),
+      auto: "format",
+    });
+    const isVideo = post.mediaType === "video";
+
+    return [
+      {
+        id: post.id,
+        isVideo,
+        imageUrl: `${post.imageUrl}?${params}`,
+        videoUrl: isVideo ? toStringValue(post.videoUrl, "") : "",
+        caption: toStringValue(post.caption, ""),
+        link: toStringValue(post.link, ""),
+      },
+    ];
+  });
+
 export async function getHomePageContent(): Promise<HomePageContent> {
   const [legacy, sanity] = await Promise.all([
     getDefaultHomePageContent(),
@@ -720,6 +772,7 @@ export async function getHomePageContent(): Promise<HomePageContent> {
       sanity.socialSectionHandle,
       legacy.socialSectionHandle,
     ),
+    instagramPosts: toInstagramPosts(sanity.instagramPosts),
   };
 }
 

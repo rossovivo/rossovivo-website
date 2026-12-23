@@ -38,6 +38,15 @@ export type CmsLocation = {
   images: string[];
 };
 
+export type InstagramPost = {
+  id: string;
+  isVideo: boolean;
+  imageUrl: string;
+  videoUrl: string;
+  caption: string;
+  link: string;
+};
+
 export type HomePageContent = {
   internalName: string;
   heroEyebrow: string;
@@ -61,6 +70,7 @@ export type HomePageContent = {
   eventFormSubtitle: string;
   eventFormImageUrl: string;
   socialSectionHandle: string;
+  instagramPosts: InstagramPost[];
 };
 
 export type AboutPageContent = {
