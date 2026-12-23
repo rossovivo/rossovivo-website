@@ -10,6 +10,7 @@ import { Button } from "@/components/ui/button";
 type NavLink = {
   href: string;
   label: string;
+  external?: boolean;
 };
 
 type NavbarProps = {
@@ -24,6 +25,11 @@ const navLinks: NavLink[] = [
   { href: "/catering", label: "Catering" },
   { href: "/about", label: "About" },
   { href: "/locations", label: "Locations" },
+  {
+    href: "https://shop.rossovivo.com",
+    label: "Shop",
+    external: true,
+  },
   { href: "/contact", label: "Contact" },
 ];
 
@@ -37,7 +43,10 @@ export function Navbar({
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const pathname = usePathname();
   const shouldUseDarkHeaderText = isScrolled;
-  const isLinkActive = (link: NavLink) => pathname === link.href;
+  const isLinkActive = (link: NavLink) =>
+    !link.external && pathname === link.href;
+  const externalProps = (link: NavLink) =>
+    link.external ? { target: "_blank", rel: "noopener noreferrer" } : {};
 
   useEffect(() => {
     const handleScroll = () => {
@@ -94,6 +103,7 @@ export function Navbar({
                   key={link.href}
                   href={link.href}
                   className={desktopLinkClasses}
+                  {...externalProps(link)}
                 >
                   {link.label}
                   {isActive && (
@@ -152,6 +162,7 @@ export function Navbar({
                   >
                     <Link
                       href={link.href}
+                      {...externalProps(link)}
                       className={`text-2xl font-display font-bold ${
                         isLinkActive(link) ? "text-primary" : "text-white"
                       }`}

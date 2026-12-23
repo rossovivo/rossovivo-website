@@ -113,6 +113,14 @@ export function Footer({ siteSettings, locations = [] }: FooterProps) {
               >
                 Locations
               </Link>
+              <a
+                href="https://shop.rossovivo.com"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-cream/70 hover:text-primary transition-colors"
+              >
+                Shop
+              </a>
               <Link
                 href="/contact"
                 className="text-cream/70 hover:text-primary transition-colors"
@@ -196,15 +204,7 @@ export function Footer({ siteSettings, locations = [] }: FooterProps) {
         {/* Bottom Bar */}
         <div className="mt-16 pt-8 border-t border-cream/10 flex flex-col md:flex-row items-center justify-between gap-4">
           <p className="text-cream/50 text-sm">
-            © {new Date().getFullYear()} Rossovivo Pizzeria.{" "}
-            <a
-              href="https://thedaxen.com"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="hover:text-cream transition-colors"
-            >
-              Made by Daxen.
-            </a>
+            © {new Date().getFullYear()} Rossovivo Pizzeria.
           </p>
           <div className="flex gap-6 text-sm text-cream/50">
             <Link
